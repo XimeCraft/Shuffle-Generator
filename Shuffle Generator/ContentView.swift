@@ -1,21 +1,22 @@
-//
-//  ContentView.swift
-//  Shuffle Generator
-//
-//  Created by 孟晓 on 2026/2/19.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var store = DataStore.shared
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            HomeView()
+                .tabItem {
+                    Label("Home", systemImage: "house.fill")
+                }
+
+            StatisticsView()
+                .tabItem {
+                    Label("Stats", systemImage: "chart.bar.fill")
+                }
         }
-        .padding()
+        .tint(WarmPalette.accent)
+        .environmentObject(store)
     }
 }
 
